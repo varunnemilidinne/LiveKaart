@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Brand palette extracted from the beetroot illustrations ── */
+:root {
+  --cream:    #F0E6D6;
+  --cream-dk: #E8D9C3;
+  --beet:     #6B1A32;
+  --beet-lt:  #8B2545;
+  --beet-dk:  #4A0F20;
+  --leaf:     #3D4E2A;
+  --leaf-lt:  #5A6E3C;
+  --stem:     #5C1530;
+  --text:     #2C1810;
+  --text-lt:  #6B4E3A;
+  --white:    #FDFAF6;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--cream);
+    color: var(--text);
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ── Vintage texture overlay ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='transparent'/%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%236B1A3208'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Decorative divider ── */
+.divider-vine {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--beet), transparent);
+  opacity: 0.3;
+}
+
+/* ── Card style ── */
+.card-botanical {
+  background: var(--white);
+  border: 1px solid #D9C9B5;
+  border-radius: 16px;
+  transition: all 0.25s ease;
+}
+.card-botanical:hover {
+  border-color: var(--beet-lt);
+  box-shadow: 0 8px 32px rgba(107, 26, 50, 0.12);
+  transform: translateY(-2px);
+}
+
+/* ── Button styles ── */
+.btn-beet {
+  background: var(--beet);
+  color: var(--cream);
+  font-family: var(--font-inter), -apple-system, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+}
+.btn-beet:hover {
+  background: var(--beet-lt);
+  box-shadow: 0 4px 16px rgba(107, 26, 50, 0.3);
+}
+
+.btn-outline-beet {
+  background: transparent;
+  color: var(--beet);
+  border: 1.5px solid var(--beet);
+  font-family: var(--font-inter), -apple-system, sans-serif;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+}
+.btn-outline-beet:hover {
+  background: var(--beet);
+  color: var(--cream);
+}
+
+/* ── Section backgrounds ── */
+.bg-cream    { background: var(--cream); }
+.bg-cream-dk { background: var(--cream-dk); }
+.bg-white-warm { background: var(--white); }
+.bg-beet     { background: var(--beet); }
+.bg-leaf     { background: var(--leaf); }
+
+/* ── Typography ── */
+.text-beet   { color: var(--beet); }
+.text-leaf   { color: var(--leaf); }
+.text-text   { color: var(--text); }
+.text-muted  { color: var(--text-lt); }
+
+/* ── Decorative border ── */
+.border-botanical { border-color: #D9C9B5; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--beet-lt); border-radius: 3px; }
+
+/* ── Animate in ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeup { animation: fadeUp 0.7s ease forwards; }
+
+/* ── Decorative half-beet positioning ── */
+.deco-left  { pointer-events: none; user-select: none; }
+.deco-right { pointer-events: none; user-select: none; }

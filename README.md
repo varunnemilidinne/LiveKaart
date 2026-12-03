@@ -1,0 +1,60 @@
+# LiveKaart
+
+LiveKaart is the smartest way to buy South Asian groceries: live deals from
+local stores, best-price carts, and an AI shopping assistant with voice.
+
+| Surface | Code | Runs on | Address |
+|---|---|---|---|
+| API | `backend/` (FastAPI + SQLModel), entry `api/index.py` | Vercel project `desi-deals-api` (Python) | https://api.livekaart.com |
+| Website and admin | `website/` (Next.js 14) | Vercel project `livekaart.website` | https://livekaart.com |
+| Mobile app | `mobile/` (Expo SDK 56, expo-router) | EAS Build / App Store / Google Play | `com.livekaart.app` |
+| Database, auth, storage | `database/sql/` | Supabase project `kgyeftgpyjrlsgwndglt` | |
+| Production health | `backend/ops/`, `website/app/admin/(protected)/ops/` | same as above | https://livekaart.com/admin/ops |
+
+## Repository layout
+
+```
+api/            Vercel entry point for the FastAPI app
+backend/        API: routers/, agents/, ops/ (monitoring), models, auth
+website/        Next.js site, owner portal, admin portal, /api route handlers
+mobile/         Expo app; modules/lk-native-crash is the native crash reporter
+database/       sql/ (apply-once scripts, date-ordered) and scripts/
+scripts/        seed and scrape tools; ops/ = production test suites; dev/ = manual checks
+tests/          pytest: unit (test_backend.py) and e2e (Playwright) suites
+docs/           RUNBOOK.md: deploy, release, cron, monitoring, incidents
+.github/        test.yml (daily e2e) and ops-tests.yml (hourly and daily ops suites)
+```
+
+## Local development
+
+```bash
+# API
+cp .env.example .env            # fill in values; never commit .env files
+uv pip install -e ".[dev]"
+uvicorn backend.main:app --reload
+
+# Website
+cd website && npm install && npm run dev
+
+# Mobile
+cd mobile && npm install && npx expo start
+```
+
+## Tests
+
+```bash
+pytest tests/test_backend.py                          # unit
+BASE_URL=https://livekaart.com pytest tests/e2e/      # end to end against production
+python scripts/ops/suites.py                          # ops suites (needs the env in docs/RUNBOOK.md)
+```
+
+## Deploying and releasing
+
+See [docs/RUNBOOK.md](docs/RUNBOOK.md). In short: the API and the website deploy
+with the Vercel CLI (the projects are not connected to GitHub), and the mobile
+app is built and submitted with EAS.
+
+## Branches
+
+`main` is the default branch and matches production. Work on a feature branch
+and open a pull request into `main`.

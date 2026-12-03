@@ -1,0 +1,197 @@
+{
+ "about": "Synthetic price images with known prices. Shelf tags must be read as the NOW price, not the WAS price. The receipt TOTAL is not an item.",
+ "images": {
+  "01_grid_flyer.png": [
+   {
+    "name": "Toor Dal 4 lb",
+    "match": "toor|tur",
+    "price": 5.99
+   },
+   {
+    "name": "Basmati Rice 10 lb",
+    "match": "basmati",
+    "price": 12.49
+   },
+   {
+    "name": "Paneer 14 oz",
+    "match": "paneer",
+    "price": 3.99
+   },
+   {
+    "name": "Ghee 32 oz",
+    "match": "ghee",
+    "price": 14.99
+   },
+   {
+    "name": "Atta 20 lb",
+    "match": "atta",
+    "price": 11.99
+   },
+   {
+    "name": "Okra 1 lb",
+    "match": "okra",
+    "price": 1.79
+   }
+  ],
+  "02_chalkboard.png": [
+   {
+    "name": "Methi bunch",
+    "match": "methi",
+    "price": 0.99
+   },
+   {
+    "name": "Curry leaves",
+    "match": "curry",
+    "price": 1.49
+   },
+   {
+    "name": "Green chillies lb",
+    "match": "chil",
+    "price": 2.29
+   },
+   {
+    "name": "Coriander bunch",
+    "match": "coriander|cilantro",
+    "price": 0.79
+   },
+   {
+    "name": "Mangoes box",
+    "match": "mango",
+    "price": 24.99
+   }
+  ],
+  "03_price_table.png": [
+   {
+    "name": "Chana Dal 2 lb",
+    "match": "chana",
+    "price": 3.49
+   },
+   {
+    "name": "Moong Dal 2 lb",
+    "match": "moong|mung",
+    "price": 3.99
+   },
+   {
+    "name": "Urad Dal 2 lb",
+    "match": "urad",
+    "price": 4.29
+   },
+   {
+    "name": "Masoor Dal 4 lb",
+    "match": "masoor",
+    "price": 6.49
+   },
+   {
+    "name": "Sona Masoori 20 lb",
+    "match": "sona",
+    "price": 21.99
+   },
+   {
+    "name": "Jaggery 1 kg",
+    "match": "jaggery|gur",
+    "price": 4.49
+   },
+   {
+    "name": "Amul Butter 500 g",
+    "match": "butter",
+    "price": 6.99
+   }
+  ],
+  "04_shelf_tags.png": [
+   {
+    "name": "Kesar Mango Pulp",
+    "match": "pulp",
+    "price": 3.49
+   },
+   {
+    "name": "Parle-G biscuits",
+    "match": "parle",
+    "price": 0.89
+   },
+   {
+    "name": "Haldiram Bhujia",
+    "match": "bhujia",
+    "price": 2.99
+   },
+   {
+    "name": "MDH Garam Masala",
+    "match": "garam",
+    "price": 2.79
+   }
+  ],
+  "05_receipt.png": [
+   {
+    "name": "ONIONS 3LB",
+    "match": "onion",
+    "price": 2.49
+   },
+   {
+    "name": "TOMATOES",
+    "match": "tomato",
+    "price": 1.99
+   },
+   {
+    "name": "POTATOES 10LB",
+    "match": "potato",
+    "price": 4.99
+   },
+   {
+    "name": "GINGER",
+    "match": "ginger",
+    "price": 3.29
+   },
+   {
+    "name": "GARLIC",
+    "match": "garlic",
+    "price": 2.89
+   },
+   {
+    "name": "LEMONS 6CT",
+    "match": "lemon",
+    "price": 2.0
+   }
+  ],
+  "06_crowded.png": [
+   {
+    "name": "Toor Dal 8 lb",
+    "match": "toor|tur",
+    "price": 10.99
+   },
+   {
+    "name": "Rice Flour 2 lb",
+    "match": "rice flour",
+    "price": 2.49
+   },
+   {
+    "name": "Besan 4 lb",
+    "match": "besan|gram",
+    "price": 5.49
+   },
+   {
+    "name": "Sugar 4 lb",
+    "match": "sugar",
+    "price": 3.29
+   },
+   {
+    "name": "Tea 1 kg",
+    "match": "tea",
+    "price": 9.99
+   },
+   {
+    "name": "Rajma 4 lb",
+    "match": "rajma|kidney",
+    "price": 6.99
+   },
+   {
+    "name": "Poha 2 lb",
+    "match": "poha",
+    "price": 2.99
+   },
+   {
+    "name": "Sooji 4 lb",
+    "match": "sooji|suji|semolina",
+    "price": 4.49
+   }
+  ]
+ }
+}

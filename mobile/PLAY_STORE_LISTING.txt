@@ -1,0 +1,68 @@
+LIVEKAART — GOOGLE PLAY STORE LISTING
+=====================================
+
+APP NAME (max 30 chars)
+-----------------------
+LiveKaart
+
+SHORT DESCRIPTION (max 80 chars)
+--------------------------------
+Compare grocery prices across desi and South Asian stores near you.
+
+FULL DESCRIPTION (max 4000 chars)
+---------------------------------
+Your week's groceries, one smart decision.
+
+Every desi family knows the ritual: three stores, one Saturday, and the nagging feeling you still paid more than you should have. LiveKaart ends that. See the Indian and South Asian grocery stores around you, compare your whole list in one glance, and walk into the right store knowing exactly what you will pay.
+
+KNOW BEFORE YOU GO
+See live prices from grocery stores near you, side by side. No more driving store to store to find out where your atta, dal, paneer, and fresh produce cost the least this week.
+
+BUILD YOUR LIST, COMPARE IN ONE TAP
+Add everything you need to your list. LiveKaart shows you which store carries the most of your items and what your full basket costs at each one, so you can pick the store that actually saves you a trip and money.
+
+FIND STORES THE WAY YOU SHOP
+Browse by category: Indian, Halal, Bakery, and more. Sort by distance, get directions, and see which stores are closest to you right now.
+
+DEALS AND EVENTS NEAR YOU
+Catch weekly deals, festival specials, tastings, and community events from the stores you already love, updated as they post them.
+
+SEARCH LIKE YOU TALK
+Ask for a recipe and LiveKaart shows you the ingredients you need to add to your cart, not just the finished dish. Search by voice or type naturally and let the app do the work.
+
+FOR THE STORES YOU LOVE
+LiveKaart is built for neighborhood South Asian grocers too. Store owners get a full portal to post prices, deals, and events that go live to shoppers the moment they publish.
+
+Download LiveKaart and make every grocery run count.
+
+CATEGORY
+--------
+Primary: Shopping
+(Food & Drink is also a good fit)
+
+TAGS / KEYWORDS THEME
+---------------------
+Asian grocery, desi, halal, basmati, dal, paneer, price compare, deals, South Asian, masala, kirana
+
+CONTACT
+-------
+Support / Website: https://livekaart.com
+Privacy Policy: https://livekaart.com/privacy   (verify this URL resolves)
+
+APP ACCESS (for Google reviewers — login required)
+---------------------------------------------------
+Provide these test credentials in Play Console > App content > App access:
+  Email: (see Play Console > App content > App access)
+  Password: (stored in Play Console and the team password manager; never commit it)
+
+CONTENT RATING NOTES
+--------------------
+No violence, no mature content. Shopping/utility app. Expect a rating of Everyone / 3+.
+
+DATA SAFETY NOTES (answer truthfully in the Data safety form)
+-------------------------------------------------------------
+- Location: collected, used for app functionality (show nearby stores), not shared, can be disabled.
+- Email address / account info: collected for account creation, not shared.
+- Photos: only if a user uploads product/price photos.
+- Data encrypted in transit: Yes.
+- Users can request account deletion: Yes (in-app under Profile).

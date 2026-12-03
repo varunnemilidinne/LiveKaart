@@ -1,0 +1,44 @@
+name: LiveKaart Test Agent
+
+on:
+  deployment_status:          # triggers when Vercel finishes deploying
+  schedule:
+    - cron: "0 9 * * *"       # also runs daily at 9am UTC
+  workflow_dispatch:           # manual trigger from GitHub UI
+
+jobs:
+  e2e-tests:
+    runs-on: ubuntu-latest
+    if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success'
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install pytest pytest-playwright pytest-timeout requests
+          python -m playwright install chromium --with-deps
+
+      - name: Run e2e tests
+        run: pytest tests/e2e/ -v --tb=short --timeout=30
+        env:
+          BASE_URL: https://livekaart.com
+
+      - name: Send failure email
+        if: failure()
+        run: |
+          curl -X POST https://api.resend.com/emails \
+            -H "Authorization: Bearer ${{ secrets.RESEND_API_KEY }}" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "from": "LiveKaart Tests <noreply@livekaart.com>",
+              "to": "admin@example.com",
+              "subject": "LiveKaart tests failed",
+              "html": "<p>One or more e2e tests failed after the latest deploy. Check GitHub Actions for details.</p>"
+            }'

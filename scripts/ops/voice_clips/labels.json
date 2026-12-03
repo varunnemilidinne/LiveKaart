@@ -1,0 +1,245 @@
+{
+ "about": "Synthetic grocery questions spoken by macOS voices (Indian, US, UK and Australian English). Each clip must be transcribed with the product name matching `expect`. Regenerate with scripts/ops/make_voice_clips.py.",
+ "clips": [
+  {
+   "file": "01_aman.m4a",
+   "text": "cheapest toor dal near me",
+   "voice": "Aman",
+   "expect": "\\b(toor|tur|tuvar|toer)(\\s?dal)?\\b"
+  },
+  {
+   "file": "01_samantha.m4a",
+   "text": "cheapest toor dal near me",
+   "voice": "Samantha",
+   "expect": "\\b(toor|tur|tuvar|toer)(\\s?dal)?\\b"
+  },
+  {
+   "file": "02_rishi.m4a",
+   "text": "where can I buy basmati rice",
+   "voice": "Rishi",
+   "expect": "basmati"
+  },
+  {
+   "file": "02_daniel.m4a",
+   "text": "where can I buy basmati rice",
+   "voice": "Daniel",
+   "expect": "basmati"
+  },
+  {
+   "file": "03_tara.m4a",
+   "text": "paneer price today",
+   "voice": "Tara",
+   "expect": "paneer|panir"
+  },
+  {
+   "file": "03_karen.m4a",
+   "text": "paneer price today",
+   "voice": "Karen",
+   "expect": "paneer|panir"
+  },
+  {
+   "file": "04_samantha.m4a",
+   "text": "is ghee on sale this week",
+   "voice": "Samantha",
+   "expect": "\\bghee\\b|\\bghi\\b"
+  },
+  {
+   "file": "04_aman.m4a",
+   "text": "is ghee on sale this week",
+   "voice": "Aman",
+   "expect": "\\bghee\\b|\\bghi\\b"
+  },
+  {
+   "file": "05_daniel.m4a",
+   "text": "twenty pound bag of atta",
+   "voice": "Daniel",
+   "expect": "\\batta\\b|\\bata\\b"
+  },
+  {
+   "file": "05_rishi.m4a",
+   "text": "twenty pound bag of atta",
+   "voice": "Rishi",
+   "expect": "\\batta\\b|\\bata\\b"
+  },
+  {
+   "file": "06_karen.m4a",
+   "text": "sona masoori rice deals",
+   "voice": "Karen",
+   "expect": "sona ?mas(oo|u)ri"
+  },
+  {
+   "file": "06_tara.m4a",
+   "text": "sona masoori rice deals",
+   "voice": "Tara",
+   "expect": "sona ?mas(oo|u)ri"
+  },
+  {
+   "file": "07_aman.m4a",
+   "text": "fresh methi leaves",
+   "voice": "Aman",
+   "expect": "methi"
+  },
+  {
+   "file": "07_samantha.m4a",
+   "text": "fresh methi leaves",
+   "voice": "Samantha",
+   "expect": "methi"
+  },
+  {
+   "file": "08_rishi.m4a",
+   "text": "curry leaves near me",
+   "voice": "Rishi",
+   "expect": "curry leaves"
+  },
+  {
+   "file": "08_daniel.m4a",
+   "text": "curry leaves near me",
+   "voice": "Daniel",
+   "expect": "curry leaves"
+  },
+  {
+   "file": "09_tara.m4a",
+   "text": "cheapest chana dal",
+   "voice": "Tara",
+   "expect": "chana|channa"
+  },
+  {
+   "file": "09_karen.m4a",
+   "text": "cheapest chana dal",
+   "voice": "Karen",
+   "expect": "chana|channa"
+  },
+  {
+   "file": "10_samantha.m4a",
+   "text": "moong dal price",
+   "voice": "Samantha",
+   "expect": "moong|mung"
+  },
+  {
+   "file": "10_aman.m4a",
+   "text": "moong dal price",
+   "voice": "Aman",
+   "expect": "moong|mung"
+  },
+  {
+   "file": "11_daniel.m4a",
+   "text": "alphonso mangoes on sale",
+   "voice": "Daniel",
+   "expect": "al(ph|f)onso"
+  },
+  {
+   "file": "11_rishi.m4a",
+   "text": "alphonso mangoes on sale",
+   "voice": "Rishi",
+   "expect": "al(ph|f)onso"
+  },
+  {
+   "file": "12_karen.m4a",
+   "text": "fresh okra",
+   "voice": "Karen",
+   "expect": "okra"
+  },
+  {
+   "file": "12_tara.m4a",
+   "text": "fresh okra",
+   "voice": "Tara",
+   "expect": "okra"
+  },
+  {
+   "file": "13_aman.m4a",
+   "text": "urad dal deals",
+   "voice": "Aman",
+   "expect": "urad|udad"
+  },
+  {
+   "file": "13_samantha.m4a",
+   "text": "urad dal deals",
+   "voice": "Samantha",
+   "expect": "urad|udad"
+  },
+  {
+   "file": "14_rishi.m4a",
+   "text": "where can I find jaggery",
+   "voice": "Rishi",
+   "expect": "jaggery"
+  },
+  {
+   "file": "14_daniel.m4a",
+   "text": "where can I find jaggery",
+   "voice": "Daniel",
+   "expect": "jaggery"
+  },
+  {
+   "file": "15_tara.m4a",
+   "text": "coriander leaves",
+   "voice": "Tara",
+   "expect": "coriander"
+  },
+  {
+   "file": "15_karen.m4a",
+   "text": "coriander leaves",
+   "voice": "Karen",
+   "expect": "coriander"
+  },
+  {
+   "file": "16_samantha.m4a",
+   "text": "green chillies price",
+   "voice": "Samantha",
+   "expect": "chill?i(es|s)?"
+  },
+  {
+   "file": "16_aman.m4a",
+   "text": "green chillies price",
+   "voice": "Aman",
+   "expect": "chill?i(es|s)?"
+  },
+  {
+   "file": "17_daniel.m4a",
+   "text": "add toor dal to my list",
+   "voice": "Daniel",
+   "expect": "\\b(toor|tur|tuvar|toer)(\\s?dal)?\\b"
+  },
+  {
+   "file": "17_rishi.m4a",
+   "text": "add toor dal to my list",
+   "voice": "Rishi",
+   "expect": "\\b(toor|tur|tuvar|toer)(\\s?dal)?\\b"
+  },
+  {
+   "file": "18_karen.m4a",
+   "text": "which store has cheap onions",
+   "voice": "Karen",
+   "expect": "onions?"
+  },
+  {
+   "file": "18_tara.m4a",
+   "text": "which store has cheap onions",
+   "voice": "Tara",
+   "expect": "onions?"
+  },
+  {
+   "file": "19_aman.m4a",
+   "text": "masoor dal deals",
+   "voice": "Aman",
+   "expect": "mas(oo|u)r"
+  },
+  {
+   "file": "19_samantha.m4a",
+   "text": "masoor dal deals",
+   "voice": "Samantha",
+   "expect": "mas(oo|u)r"
+  },
+  {
+   "file": "20_rishi.m4a",
+   "text": "amul butter",
+   "voice": "Rishi",
+   "expect": "amul"
+  },
+  {
+   "file": "20_daniel.m4a",
+   "text": "amul butter",
+   "voice": "Daniel",
+   "expect": "amul"
+  }
+ ]
+}

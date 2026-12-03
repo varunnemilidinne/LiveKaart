@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin/
+Disallow: /api/
+Disallow: /delete-account
+
+Sitemap: https://livekaart.com/sitemap.xml

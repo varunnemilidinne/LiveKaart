@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+sqlmodel
+alembic
+psycopg2-binary
+pydantic-settings
+pyjwt[crypto]
+supabase
+httpx
+python-multipart
+slowapi
+apscheduler
+asyncpg
+python-dotenv
+anthropic
+openai
+greenlet

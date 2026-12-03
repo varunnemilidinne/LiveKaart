@@ -1,0 +1,116 @@
+name: LiveKaart ops tests
+
+# Feeds the production health dashboard (livekaart.com/admin/ops).
+# Hourly: probes + AI spend and invented-price alerts.
+# Daily: every test suite, results posted to api.livekaart.com/ops/tests.
+
+on:
+  schedule:
+    - cron: "5 * * * *"      # hourly checks
+    - cron: "0 11 * * *"     # daily suites
+  workflow_dispatch:
+    inputs:
+      ai_tests:
+        description: "Also run the paid AI suites (search quality, AI answers, voice, flyer reading)"
+        type: boolean
+        default: false
+
+# Read-only token: actions + Dependabot alerts for the Security tab
+permissions:
+  contents: read
+  actions: read
+  security-events: read
+
+jobs:
+  hourly:
+    if: github.event.schedule == '5 * * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Hourly checks
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "::warning::CRON_SECRET repo secret is not set; skipping (see docs/RUNBOOK.md)"; exit 0; fi
+          curl -fsS -m 120 -H "Authorization: Bearer $CRON_SECRET" https://api.livekaart.com/ops/cron/hourly
+
+  daily:
+    if: github.event.schedule != '5 * * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      # throwaway database for the unit tests (tests/conftest.py)
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+      OPS_TEST_OWNER_A: ${{ secrets.OPS_TEST_OWNER_A }}
+      OPS_TEST_OWNER_B: ${{ secrets.OPS_TEST_OWNER_B }}
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - name: Require CRON_SECRET
+        id: gate
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "::warning::CRON_SECRET repo secret is not set; skipping daily suites (see docs/RUNBOOK.md)"; echo "run=false" >> "$GITHUB_OUTPUT"; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          node-version: "22"
+
+      - name: Install
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          pip install -r requirements.txt httpx pytest pytest-asyncio pytest-playwright pytest-timeout requests
+          python -m playwright install chromium --with-deps
+
+      - name: Journey tests (existing e2e suite)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: pytest tests/e2e/ -q --timeout=60 --junitxml=e2e.xml
+        env:
+          BASE_URL: https://livekaart.com
+
+      - name: Unit tests
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: pytest tests --ignore=tests/e2e -q --timeout=60 --junitxml=unit.xml
+        env:
+          PYTHONPATH: .
+
+      - name: PageSpeed (Lighthouse, mobile)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: npx -y lighthouse@12 https://livekaart.com --quiet --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility --output=json --output-path=lighthouse.json
+
+      - name: App build and update history (EAS)
+        if: steps.gate.outputs.run == 'true' && env.EXPO_TOKEN != ''
+        continue-on-error: true
+        working-directory: mobile
+        run: |
+          npx -y eas-cli@latest build:list --limit 50 --json --non-interactive > ../eas-builds.json
+          npx -y eas-cli@latest update:list --branch production --limit 20 --json --non-interactive > ../eas-updates.json || true
+
+      - name: Production suites and upload
+        if: steps.gate.outputs.run == 'true'
+        env:
+          OPS_AI_TESTS: ${{ github.event.inputs.ai_tests == 'true' && '1' || '0' }}
+        run: python scripts/ops/suites.py
+
+      # The daily snapshot and alert email run from the Vercel cron at 12:30 UTC (vercel.json).

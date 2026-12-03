@@ -1,0 +1,31 @@
+{
+  "regions": [
+    "pdx1"
+  ],
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "api/index.py"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/agents/expire-deals",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/agents/price-monitor",
+      "schedule": "0 8 * * 1"
+    },
+    {
+      "path": "/ops/cron/daily",
+      "schedule": "30 12 * * *"
+    }
+  ]
+}
