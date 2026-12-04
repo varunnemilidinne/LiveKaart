@@ -1,5 +1,11 @@
 # LiveKaart
 
+> **What:** the smartest way to buy South Asian groceries: live store deals, best-price carts and an AI shopping assistant, on web, iOS and Android.
+> **Why:** shoppers drive store to store to find who has an item and at what price, and an AI that guesses stock is worse than none.
+> **Proof:** assistant latency 3.7 s → 1.5 s · repeats in 0.8 s at $0 · 60-query search gate per deploy · 99.91% uptime · Haversine, Levenshtein and Soundex in the cart comparison.
+> **Design:** [Read the full system design](https://github.com/VarunReddyN/varunreddyn/blob/main/docs/livekaart.md)
+
+
 LiveKaart is the smartest way to buy South Asian groceries: live deals from
 local stores, best-price carts, and an AI shopping assistant with voice.
 
