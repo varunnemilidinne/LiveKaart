@@ -5,6 +5,19 @@
 > **Proof:** assistant latency 3.7 s → 1.5 s · repeats in 0.8 s at $0 · 60-query search gate per deploy · 99.91% uptime · Haversine, Levenshtein and Soundex in the cart comparison.
 > **Design:** [Read the full system design](https://github.com/varunnemilidinne/varunnemilidinne/blob/main/docs/livekaart.md)
 
+## Timeline
+
+Built from **Jun 2026 to Nov 2026** in a private development repository: **330 commits**. This public repository is a cleaned copy of that code, with keys and personal data removed, so its own history starts in December 2026.
+
+| Month | Commits | What shipped |
+|---|---|---|
+| Jun 2026 | `██████████` 157 | Web and mobile launch: stores, deals, cart, login, Android production build |
+| Jul 2026 | `██████    ` 100 | v1.1.0: photo cropper, store onboarding, catalog import wizard, address autocomplete |
+| Sep 2026 | `██        ` 29 | AI gateway with catalog-versioned cache, search command center, production health console |
+| Oct 2026 | `██        ` 30 | AI recipe search, Siri 'Ask LiveKaart', Next.js 15 + React 19, security patches |
+| Nov 2026 | `█         ` 14 | Website menu and header redesign, faster API (connection reuse, CDN-cached reads) |
+
+
 
 LiveKaart is the smartest way to buy South Asian groceries: live deals from
 local stores, best-price carts, and an AI shopping assistant with voice.
