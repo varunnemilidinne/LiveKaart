@@ -63,7 +63,7 @@ jobs:
         id: gate
         run: |
           if [ -z "$CRON_SECRET" ]; then echo "::warning::CRON_SECRET repo secret is not set; skipping daily suites (see docs/RUNBOOK.md)"; echo "run=false" >> "$GITHUB_OUTPUT"; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.gate.outputs.run == 'true'
       - uses: actions/setup-python@v5
         if: steps.gate.outputs.run == 'true'
