@@ -25,7 +25,7 @@
     "expo-speech": "~56.0.3",
     "expo-speech-recognition": "^56.0.1",
     "expo-status-bar": "~56.0.4",
-    "expo-updates": "~56.0.19",
+    "expo-updates": "~58.0.23",
     "nativewind": "^4.2.5",
     "react": "19.2.3",
     "react-dom": "19.2.3",
