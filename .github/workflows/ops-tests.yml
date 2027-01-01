@@ -69,7 +69,7 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.gate.outputs.run == 'true'
         with:
           node-version: "22"
